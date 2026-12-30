@@ -51,7 +51,8 @@ public class AuthController {
     @GetMapping("/me")
     public AuthenticatedUser me(@AuthenticationPrincipal Jwt jwt) {
         List<String> roles = jwt.getClaimAsStringList("roles");
-        return new AuthenticatedUser(jwt.getSubject(), roles == null ? List.of() : roles, jwt.getExpiresAt());
+        Integer userId = jwt.getClaim("user_id");
+        return new AuthenticatedUser(userId, jwt.getSubject(), roles == null ? List.of() : roles, jwt.getExpiresAt());
     }
 
     public record LoginRequest(String email, String password) {
@@ -60,6 +61,6 @@ public class AuthController {
     public record TokenResponse(String accessToken, String tokenType, long expiresIn, Instant expiresAt) {
     }
 
-    public record AuthenticatedUser(String email, List<String> roles, Instant expiresAt) {
+    public record AuthenticatedUser(Integer userId, String email, List<String> roles, Instant expiresAt) {
     }
 }

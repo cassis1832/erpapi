@@ -1,15 +1,21 @@
 package com.arkhos.erpapi.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.SQLRestriction;
 import org.hibernate.annotations.UpdateTimestamp;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
 @Entity
 @Table(name = "item", schema = "public")
+@SQLRestriction("deleted_at IS NULL")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -20,22 +26,32 @@ public class Item {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false, updatable = false)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer id;
 
+    @NotBlank
+    @Size(max = 15)
     @Column(name = "cod_item", length = 15, nullable = false)
     private String codItem;
 
+    @NotBlank
+    @Size(max = 60)
     @Column(name = "descricao", length = 60, nullable = false)
     private String descricao;
 
     @Builder.Default
+    @NotBlank
+    @Size(max = 6)
     @Column(name = "cod_uni_med", length = 6, nullable = false)
     private String codUniMed = "UN";
 
+    @NotNull
     @Builder.Default
     @Column(name = "is_fraciona", nullable = false)
     private Boolean isFraciona = true;
 
+    @NotBlank
+    @Size(max = 2)
     @Column(name = "cod_tipo_item", length = 2, nullable = false)
     private String codTipoItem;
 
@@ -210,27 +226,35 @@ public class Item {
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private OffsetDateTime createdAt;
 
     @Column(name = "created_by")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer createdBy;
 
     @UpdateTimestamp
     @Column(name = "updated_at")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private OffsetDateTime updatedAt;
 
     @Column(name = "updated_by")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer updatedBy;
 
     @Column(name = "deleted_at")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private OffsetDateTime deletedAt;
 
     @Column(name = "deleted_by")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer deletedBy;
 
     @Column(name = "archived_at")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private OffsetDateTime archivedAt;
 
     @Column(name = "archived_by")
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer archivedBy;
 }

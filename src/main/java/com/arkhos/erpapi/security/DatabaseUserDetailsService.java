@@ -3,7 +3,6 @@ package com.arkhos.erpapi.security;
 import com.arkhos.erpapi.models.Usuario;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -33,10 +32,11 @@ public class DatabaseUserDetailsService implements UserDetailsService {
             throw new UsernameNotFoundException("Usuário sem senha cadastrada");
         }
 
-        return User.withUsername(usuario.getEmail())
-                .password(usuario.getSenha())
-                .authorities(authoritiesFrom(usuario.getRoles()))
-                .build();
+        return new AuthenticatedUserPrincipal(
+                usuario.getId(),
+                usuario.getEmail(),
+                usuario.getSenha(),
+                authoritiesFrom(usuario.getRoles()));
     }
 
     private Collection<? extends GrantedAuthority> authoritiesFrom(String roles) {

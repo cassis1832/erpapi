@@ -40,12 +40,21 @@ public class JwtTokenService {
                 .issuedAt(issuedAt)
                 .expiresAt(expiresAt)
                 .subject(authentication.getName())
+                .claim("user_id", userIdFrom(authentication))
                 .claim("roles", roles)
                 .build();
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
         String value = jwtEncoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
 
         return new IssuedToken(value, expiresAt, properties.expirationMinutes() * 60);
+    }
+
+    private Integer userIdFrom(Authentication authentication) {
+        if (authentication.getPrincipal() instanceof AuthenticatedUserPrincipal principal
+                && principal.userId() != null) {
+            return principal.userId();
+        }
+        throw new IllegalStateException("Autenticação sem ID numérico de usuário");
     }
 
     public record IssuedToken(String value, Instant expiresAt, long expiresInSeconds) {

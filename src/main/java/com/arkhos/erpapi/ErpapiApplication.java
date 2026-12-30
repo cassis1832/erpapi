@@ -9,8 +9,9 @@ import com.arkhos.erpapi.models.Usuario;
 @EntityScan(basePackageClasses = {ErpapiApplication.class, Usuario.class})
 public class ErpapiApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(ErpapiApplication.class, args);
-	}
+    public static void main(String[] args) {
+
+        SpringApplication.run(ErpapiApplication.class, args);
+    }
 
 }
