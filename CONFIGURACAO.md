@@ -22,6 +22,7 @@ Ative o perfil `prod` e injete estas variaveis pelo gerenciador de segredos/ambi
 
 - `ERP_DB_URL`, `ERP_DB_USERNAME`, `ERP_DB_PASSWORD`
 - `ERP_MAIL_HOST`, `ERP_MAIL_PORT`, `ERP_MAIL_USERNAME`, `ERP_MAIL_PASSWORD`
+- `ERP_JWT_SECRET_BASE64` (chave aleatoria Base64 de 32 bytes)
 - Opcionalmente: `ERP_MAIL_SMTP_AUTH`, `ERP_MAIL_STARTTLS`, `ERP_MAIL_SSL`, `ERP_MAIL_TEST_CONNECTION`
 
 As propriedades obrigatorias sem valor padrao fazem a aplicacao falhar na inicializacao se nao forem configuradas. Isso evita iniciar com credenciais vazias ou valores de producao embutidos no codigo.
@@ -29,3 +30,11 @@ As propriedades obrigatorias sem valor padrao fazem a aplicacao falhar na inicia
 ## Testes
 
 Os testes ativam o perfil `test`, que usa H2 em memoria e nao precisa de PostgreSQL, SMTP ou credenciais reais.
+
+## Chave JWT
+
+Gere uma chave local com `openssl rand -base64 32` e configure o resultado em `ERP_JWT_SECRET_BASE64`. Use uma chave diferente em cada ambiente e guarde-a no gerenciador de segredos. O perfil de teste tem uma chave fixa sem uso fora dos testes.
+
+## Login JWT
+
+O endpoint `POST /api/auth/token` recebe `email` e `password`, consulta a tabela `public.usuario` e retorna um bearer token com validade de 30 minutos. As senhas da coluna `senha` precisam estar armazenadas em BCrypt. O campo `roles` aceita papéis separados por vírgula, ponto e vírgula ou espaços; o prefixo `ROLE_` e normalizado automaticamente. Envie o token nas rotas protegidas com `Authorization: Bearer <token>`. `GET /api/auth/me` retorna a identidade e os papéis do token.
