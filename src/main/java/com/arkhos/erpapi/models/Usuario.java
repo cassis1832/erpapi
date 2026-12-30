@@ -1,4 +1,4 @@
-package models;
+package com.arkhos.erpapi.models;
 
 import jakarta.persistence.*;
 import lombok.*;

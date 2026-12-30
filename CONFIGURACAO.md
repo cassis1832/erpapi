@@ -33,7 +33,9 @@ Os testes ativam o perfil `test`, que usa H2 em memoria e nao precisa de Postgre
 
 ## Chave JWT
 
-Gere uma chave local com `openssl rand -base64 32` e configure o resultado em `ERP_JWT_SECRET_BASE64`. Use uma chave diferente em cada ambiente e guarde-a no gerenciador de segredos. O perfil de teste tem uma chave fixa sem uso fora dos testes.
+No perfil local, se `ERP_JWT_SECRET_BASE64` não estiver definida, a aplicação cria uma chave aleatória persistente em `~/.erpapi/jwt-secret-base64` na primeira inicialização e reutiliza essa chave depois. Para usar uma chave administrada pelo ambiente, gere uma com `openssl rand -base64 32` e configure o resultado em `ERP_JWT_SECRET_BASE64`.
+
+Nos demais ambientes, `ERP_JWT_SECRET_BASE64` é obrigatória. Use uma chave diferente em cada ambiente e guarde-a no gerenciador de segredos. O perfil de teste usa configuração própria sem uso fora dos testes.
 
 ## Login JWT
 

@@ -1,6 +1,6 @@
 package com.arkhos.erpapi.security;
 
-import models.Usuario;
+import com.arkhos.erpapi.models.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

@@ -1,6 +1,6 @@
 package com.arkhos.erpapi.security;
 
-import models.Usuario;
+import com.arkhos.erpapi.models.Usuario;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
