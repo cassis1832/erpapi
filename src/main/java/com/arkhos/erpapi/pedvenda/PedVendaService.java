@@ -1,6 +1,5 @@
 package com.arkhos.erpapi.pedvenda;
 
-import com.arkhos.erpapi.models.PedVenda;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;

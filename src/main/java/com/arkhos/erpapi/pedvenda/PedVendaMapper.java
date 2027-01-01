@@ -1,12 +1,6 @@
 package com.arkhos.erpapi.pedvenda;
 
-import com.arkhos.erpapi.models.PedVenda;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.BeanMapping;
-import org.mapstruct.NullValuePropertyMappingStrategy;
-import org.mapstruct.ObjectFactory;
+import org.mapstruct.*;
 
 @Mapper(componentModel = "spring")
 public interface PedVendaMapper {

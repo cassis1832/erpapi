@@ -1,12 +1,6 @@
 package com.arkhos.erpapi.item;
 
-import com.arkhos.erpapi.models.Item;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.BeanMapping;
-import org.mapstruct.NullValuePropertyMappingStrategy;
-import org.mapstruct.ObjectFactory;
+import org.mapstruct.*;
 
 @Mapper(componentModel = "spring")
 public interface ItemMapper {

@@ -1,9 +1,9 @@
 package com.arkhos.erpapi;
 
+import com.arkhos.erpapi.security.Usuario;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
-import com.arkhos.erpapi.models.Usuario;
 
 @SpringBootApplication
 @EntityScan(basePackageClasses = {ErpapiApplication.class, Usuario.class})
