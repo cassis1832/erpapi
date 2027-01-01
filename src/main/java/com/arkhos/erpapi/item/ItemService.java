@@ -1,7 +1,6 @@
 package com.arkhos.erpapi.item;
 
 import com.arkhos.erpapi.models.Item;
-import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -15,59 +14,62 @@ import java.time.OffsetDateTime;
 @Transactional
 public class ItemService {
 
-    private static final String[] AUDIT_FIELDS = {
-            "id", "createdAt", "createdBy", "updatedAt", "updatedBy",
-            "deletedAt", "deletedBy", "archivedAt", "archivedBy"
-    };
-
     private final ItemRepository itemRepository;
+    private final ItemMapper itemMapper;
 
-    public ItemService(ItemRepository itemRepository) {
+    public ItemService(ItemRepository itemRepository, ItemMapper itemMapper) {
         this.itemRepository = itemRepository;
+        this.itemMapper = itemMapper;
     }
 
     @Transactional(readOnly = true)
-    public Page<Item> listar(String busca, Pageable pageable) {
+    public Page<ItemResponse> listar(String busca, Pageable pageable) {
         if (busca == null || busca.isBlank()) {
-            return itemRepository.findAll(pageable);
+            return itemRepository.findAll(pageable).map(itemMapper::paraResposta);
         }
         String termo = busca.trim();
         return itemRepository.findByCodItemContainingIgnoreCaseOrDescricaoContainingIgnoreCase(
-                termo, termo, pageable);
+                termo, termo, pageable).map(itemMapper::paraResposta);
     }
 
     @Transactional(readOnly = true)
-    public Item buscar(Integer id) {
+    public ItemResponse buscar(Integer id) {
         return itemRepository.findById(id)
+                .map(itemMapper::paraResposta)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Item não encontrado"));
     }
 
-    public Item criar(Item item, Integer usuarioId) {
-        if (itemRepository.existsByCodItemIgnoreCase(item.getCodItem().trim())) {
+    public ItemResponse criar(ItemRequest request, Integer usuarioId) {
+        if (itemRepository.existsByCodItemIgnoreCase(request.getCodItem().trim())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe um item com este código");
         }
-        item.setId(null);
+        Item item = itemMapper.paraEntidade(request);
         item.setCodItem(item.getCodItem().trim());
         item.setCreatedBy(usuarioId);
         item.setUpdatedBy(usuarioId);
-        return itemRepository.save(item);
+        return itemMapper.paraResposta(itemRepository.save(item));
     }
 
-    public Item atualizar(Integer id, Item dados, Integer usuarioId) {
-        Item atual = buscar(id);
+    public ItemResponse atualizar(Integer id, ItemRequest dados, Integer usuarioId) {
+        Item atual = obterEntidade(id);
         String codigo = dados.getCodItem().trim();
         if (itemRepository.existsByCodItemIgnoreCaseAndIdNot(codigo, id)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe um item com este código");
         }
 
-        BeanUtils.copyProperties(dados, atual, AUDIT_FIELDS);
+        itemMapper.atualizar(dados, atual);
         atual.setCodItem(codigo);
         atual.setUpdatedBy(usuarioId);
-        return itemRepository.save(atual);
+        return itemMapper.paraResposta(itemRepository.save(atual));
+    }
+
+    private Item obterEntidade(Integer id) {
+        return itemRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Item nao encontrado"));
     }
 
     public void excluir(Integer id, Integer usuarioId) {
-        Item item = buscar(id);
+        Item item = obterEntidade(id);
         item.setDeletedAt(OffsetDateTime.now());
         item.setDeletedBy(usuarioId);
         itemRepository.save(item);

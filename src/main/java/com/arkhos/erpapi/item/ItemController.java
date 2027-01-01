@@ -1,6 +1,5 @@
 package com.arkhos.erpapi.item;
 
-import com.arkhos.erpapi.models.Item;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -30,23 +29,23 @@ public class ItemController {
     }
 
     @GetMapping
-    public Page<Item> listar(@RequestParam(required = false) String busca, Pageable pageable) {
+    public Page<ItemResponse> listar(@RequestParam(required = false) String busca, Pageable pageable) {
         return itemService.listar(busca, pageable);
     }
 
     @GetMapping("/{id}")
-    public Item buscar(@PathVariable Integer id) {
+    public ItemResponse buscar(@PathVariable Integer id) {
         return itemService.buscar(id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Item criar(@Valid @RequestBody Item item, @AuthenticationPrincipal Jwt jwt) {
+    public ItemResponse criar(@Valid @RequestBody ItemRequest item, @AuthenticationPrincipal Jwt jwt) {
         return itemService.criar(item, usuarioId(jwt));
     }
 
     @PutMapping("/{id}")
-    public Item atualizar(@PathVariable Integer id, @Valid @RequestBody Item item,
+    public ItemResponse atualizar(@PathVariable Integer id, @Valid @RequestBody ItemRequest item,
                           @AuthenticationPrincipal Jwt jwt) {
         return itemService.atualizar(id, item, usuarioId(jwt));
     }
