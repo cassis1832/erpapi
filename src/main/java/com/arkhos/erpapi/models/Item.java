@@ -29,28 +29,28 @@ public class Item {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Integer id;
 
-    @NotBlank
+    @NotBlank(message = "O código do item é obrigatório")
     @Size(max = 15)
     @Column(name = "cod_item", length = 15, nullable = false)
     private String codItem;
 
-    @NotBlank
+    @NotBlank(message = "A descrição do item é obrigatória")
     @Size(max = 60)
     @Column(name = "descricao", length = 60, nullable = false)
     private String descricao;
 
     @Builder.Default
-    @NotBlank
+    @NotBlank(message = "A unidade de medida é obrigatória")
     @Size(max = 6)
     @Column(name = "cod_uni_med", length = 6, nullable = false)
     private String codUniMed = "UN";
 
-    @NotNull
+    @NotNull(message = "Informe se o item permite fracionamento")
     @Builder.Default
     @Column(name = "is_fraciona", nullable = false)
     private Boolean isFraciona = true;
 
-    @NotBlank
+    @NotBlank(message = "O tipo do item é obrigatório")
     @Size(max = 2)
     @Column(name = "cod_tipo_item", length = 2, nullable = false)
     private String codTipoItem;
